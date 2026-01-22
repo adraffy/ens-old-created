@@ -1,0 +1,5 @@
+node_modules/
+junk/
+.DS_Store
+.env
+

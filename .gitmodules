@@ -1,0 +1,3 @@
+[submodule "ens-labels"]
+	path = ens-labels
+	url = https://github.com/adraffy/ens-labels
