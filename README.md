@@ -5,8 +5,9 @@ Creation dates for [old](https://etherscan.io/address/0x6090A6e47849629b7245Dfa1
 * `bun collect.ts` — index old registrar contract
     * [`db.ts`](./db.ts) &rarr; [`db.sqlite`](./db.sqlite)
 * `bun export.ts` — produce JSON output
-    * [`created.json`](./output//created.json)
-    * [`unknown.txt`](./output//unknown.txt)
+    * [`db.json`](./output//db.json)  ([row type](./export.ts#L14-L22))
+    * [`created.json`](./output/created.json) — `labelhash` &rarr; `blockTimestamp`
+    * [`unknown.txt`](./output/unknown.txt) — unknown `labelhash`
 
 ### Setup
 

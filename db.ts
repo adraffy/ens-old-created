@@ -11,18 +11,20 @@ DB.run(`CREATE TABLE IF NOT EXISTS state (
 	value STRING
 )`);
 
-export type RegRow = {
+export type RegistrationRow = {
 	tx: Uint8Array;
-	block: number;
-	time: number;
+	blockNumber: number;
+	blockTimestamp: number;
+	registrationDate: number;
 	owner: Uint8Array;
 	hash: Uint8Array;
 };
 
 DB.run(`CREATE TABLE IF NOT EXISTS regs (
 	tx BLOB,
-	block INTEGER,
-	time INTEGER,
+	blockNumber INTEGER,
+	blockTimestamp INTEGER,
+	registrationDate INTEGER,
 	owner BLOB,
 	hash BLOB
 )`);

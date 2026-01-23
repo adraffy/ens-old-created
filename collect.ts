@@ -1,6 +1,6 @@
 import { createPublicClient, http, toBytes } from "viem";
 import { mainnet } from "viem/chains";
-import { DB, type RegRow, type StateRow } from "./db.ts";
+import { DB, type RegistrationRow, type StateRow } from "./db.ts";
 
 // https://etherscan.io/tx/0x4c3fd67575a9254c553d906af0f2c84789502bae5a6723ea3bc345c5dcbf0751
 const OLD_REGISTRAR = "0x6090A6e47849629b7245Dfa1Ca21D94cd15878Ef";
@@ -15,8 +15,8 @@ const client = createPublicClient({
 const replaceState = DB.prepare<unknown, StateRow>(
 	"REPLACE INTO state (key,value) VALUES($key,$value)",
 );
-const insertReg = DB.prepare<unknown, RegRow>(
-	"INSERT INTO regs (tx,block,time,owner,hash) VALUES($tx,$block,$time,$owner,$hash)",
+const insertReg = DB.prepare<unknown, RegistrationRow>(
+	"INSERT INTO regs (tx,blockNumber,blockTimestamp,registrationDate,owner,hash) VALUES($tx,$blockNumber,$blockTimestamp,$registrationDate,$owner,$hash)",
 );
 
 let block0 = CREATED_AT_BLOCK;
@@ -57,14 +57,20 @@ async function sync() {
 			);
 			DB.transaction(() => {
 				for (const log of logs) {
-					if (!log.args.registrationDate || !log.args.owner || !log.args.hash) {
+					if (
+						!log.blockTimestamp ||
+						!log.args.registrationDate ||
+						!log.args.owner ||
+						!log.args.hash
+					) {
 						console.log(log);
 						throw new Error("bug");
 					}
 					insertReg.run({
 						tx: toBytes(log.transactionHash),
-						block: Number(log.blockNumber),
-						time: Number(log.args.registrationDate),
+						blockNumber: Number(log.blockNumber),
+						blockTimestamp: Number(log.blockTimestamp),
+						registrationDate: Number(log.args.registrationDate),
 						owner: toBytes(log.args.owner),
 						hash: toBytes(log.args.hash),
 					});
