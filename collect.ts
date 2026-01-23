@@ -57,14 +57,14 @@ async function sync() {
 			);
 			DB.transaction(() => {
 				for (const log of logs) {
-					if (!log.blockTimestamp || !log.args.owner || !log.args.hash) {
+					if (!log.args.registrationDate || !log.args.owner || !log.args.hash) {
 						console.log(log);
 						throw new Error("bug");
 					}
 					insertReg.run({
 						tx: toBytes(log.transactionHash),
 						block: Number(log.blockNumber),
-						time: Number(log.blockTimestamp),
+						time: Number(log.args.registrationDate),
 						owner: toBytes(log.args.owner),
 						hash: toBytes(log.args.hash),
 					});
